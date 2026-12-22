@@ -2,8 +2,10 @@ import styled from "styled-components";
 import { Plus } from "lucide-react";
 import { useState, useEffect } from "react";
 import { NovoChamadoModal } from "../components/NovoChamadoModal";
-import { collection, query, orderBy, onSnapshot } from "firebase/firestore";
+import { collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc } from "firebase/firestore";
 import { db } from "../services/firebase";
+import { ChamadoCard } from "../components/ChamadoCard";
+import { DetalhesChamadoModal } from "../components/DetalhesChamadoModal";
 
 const COLUNAS = [{
     id: "aberto",
@@ -20,8 +22,28 @@ const COLUNAS = [{
 {
     id: "resolvido",
     titulo: "Resolvido"
-}
-]
+}];
+
+const FILTROS_PRIORIDADE = [{
+    id: "todas",
+    titulo: "Todas"
+},
+{
+    id: "baixa",
+    titulo: "Baixa"
+},
+{
+    id: "media",
+    titulo: "Média"
+},
+{
+    id: "alta",
+    titulo: "Alta"
+},
+{
+    id: "critica",
+    titulo: "Crítica"
+}];
 
 const Container = styled.main`
 width: 100%;
@@ -114,8 +136,72 @@ line-height: 1.2;
 text-align: center;
 `;
 
+const Filtros = styled.div`
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 0.5rem;
+
+margin-bottom: 1.5rem;
+`;
+
+const BotaoFiltro = styled.button`
+border-radius: 999px;
+border: 1px solid ${({ theme, $ativo }) => ($ativo ? theme.colors.primary : theme.colors.border)};
+background: ${({ theme, $ativo }) => ($ativo ? theme.colors.primary : theme.colors.surface)};
+color: ${({ theme, $ativo }) => ($ativo ? theme.colors.text : theme.colors.textMuted)};
+
+font-size: 0.85rem;
+font-weight: 500;
+
+padding: 0.4rem 0.9rem;
+transition: all 0.2s ease;
+`;
+
 export function Kanban() {
-const [modalAberto, setModalAberto] = useState(false);
+    const [modalAberto, setModalAberto] = useState(false);
+    const [chamados, setChamados] = useState([]);
+    const [filtroPrioridade, setFiltroPrioridade] = useState("todas");
+    const [chamadoSelecionado, setChamadoSelecionado] = useState(null);
+
+    useEffect(() => {
+        const q = query(collection(db, "chamados"), orderBy("criadoEm", "desc"));
+        const unsubscribe = onSnapshot(q, (snapshot) => {
+            const lista = snapshot.docs.map((doc) => ({
+                id: doc.id,
+                ...doc.data()
+            }));
+            setChamados(lista);
+        });
+        return () => unsubscribe();
+    }, []);
+
+    async function moverChamado(id, novoStatus) {
+        try {
+            const chamadoRef = doc(db, "chamados", id);
+            await updateDoc(chamadoRef, { status: novoStatus });
+
+        } catch (error) {
+            console.error("Não foi possível mover entre as tabelas.", error)
+        }
+    }
+
+    async function excluirChamado(id) {
+        const confirmou = window.confirm("Tem certeza que deseja excluir esse chamado?")
+        if (!confirmou) {
+            return;
+        }
+
+        try {
+            const apagarChamado = doc(db, "chamados", id);
+            await deleteDoc(apagarChamado);
+
+        } catch (error) {
+            console.error("Erro ao excluir o chamado.", error)
+        }
+    }
+
+    const chamadosFiltrados = filtroPrioridade === "todas" ? chamados : chamados.filter((chamado) => chamado.prioridade === filtroPrioridade);
 
     return (
         <Container>
@@ -123,19 +209,34 @@ const [modalAberto, setModalAberto] = useState(false);
                 <div>
                     <h1>Kanban de Chamados</h1>
                 </div>
-                <NewTicket onClick={ () => setModalAberto(true)}>Novo chamado<Plus size={16} /></NewTicket>
+                <NewTicket onClick={() => setModalAberto(true)}>Novo chamado<Plus size={16} /></NewTicket>
             </TopBar>
+            <Filtros>
+                {FILTROS_PRIORIDADE.map((filtro) => (
+                    <BotaoFiltro key={filtro.id} $ativo={filtroPrioridade === filtro.id} onClick={() => setFiltroPrioridade(filtro.id)} >{filtro.titulo}</BotaoFiltro>
+                ))}
+            </Filtros>
             <Board>
-                {COLUNAS.map((coluna) => (
-                <Column key={coluna.id}>
-                <ColumnHeader>
-                <h2>{coluna.titulo}</h2>
-                <Counter>0</Counter>
-                </ColumnHeader>
-                </Column>
-            ))}
+                {COLUNAS.map((coluna) => {
+                    const chamadosDaColuna = chamadosFiltrados.filter(
+                        (chamado) => chamado.status === coluna.id
+                    );
+
+                    return (
+                        <Column key={coluna.id}>
+                            <ColumnHeader>
+                                <h2>{coluna.titulo}</h2>
+                                <Counter>{chamadosDaColuna.length}</Counter>
+                            </ColumnHeader>
+                            {chamadosDaColuna.map((chamado) => (
+                                <ChamadoCard key={chamado.id} chamado={chamado} onMover={moverChamado} onExcluir={excluirChamado} onSelecionar={setChamadoSelecionado} />
+                            ))}
+                        </Column>
+                    );
+                })}
             </Board>
-            {modalAberto && <NovoChamadoModal onClose={() => setModalAberto(false)}/>}
+            {modalAberto && <NovoChamadoModal onClose={() => setModalAberto(false)} />}
+            {chamadoSelecionado && <DetalhesChamadoModal chamado={chamadoSelecionado} onClose={() => setChamadoSelecionado(null)} />}
         </Container>
     )
 }

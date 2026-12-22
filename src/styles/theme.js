@@ -14,7 +14,7 @@ export const theme = {
             baixa: '#22c55e',
             media: '#eab308',
             alta: '#f97316',
-            critico: '#ef4444'
+            critica: '#ef4444'
         }
     },
 
