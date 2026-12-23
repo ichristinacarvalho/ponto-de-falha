@@ -1,7 +1,7 @@
 import { useAuth } from "./contexts/AuthContext";
 import { Login } from "./pages/Login";
 import { Header } from "./components/Header";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Kanban } from "./pages/Kanban";
 import { BaseConhecimento } from "./pages/BaseConhecimento";
 
@@ -18,14 +18,14 @@ function App() {
   return (
     <div>
       {user ?
-        <BrowserRouter>
+        <HashRouter>
           <Header />
           <Routes>
             <Route path="/" element={<Kanban />} />
             <Route path="/base" element={<BaseConhecimento />} />
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>
-        </BrowserRouter> : <Login />}
+        </HashRouter> : <Login />}
     </div>
   )
 }
