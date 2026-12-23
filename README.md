@@ -2,7 +2,7 @@
 
 Helpdesk em Kanban para suporte técnico N2: acompanha o chamado da abertura até a causa raiz e guarda a solução em uma base de conhecimento.
 
-![Tela de login do Ponto de Falha](src/assets/preview.png)
+![Tela Inicial do Ponto de Falha](./src/assets/preview.png?v=2)
 
 🔗 => [Acesse o site](https://ichristinacarvalho.github.io/ponto-de-falha) *(login com conta Google)*
 
