@@ -2,12 +2,12 @@ import { useState } from "react";
 import styled from "styled-components";
 import { useAuth } from "../contexts/AuthContext";
 import {
-    LogIn,
-    Activity,
-    Loader2,
-    GitBranch,
-    BookOpen,
-    Webhook,
+  LogIn,
+  Activity,
+  Loader2,
+  GitBranch,
+  BookOpen,
+  Webhook,
 } from "lucide-react";
 
 const PageWrapper = styled.main`
@@ -253,111 +253,110 @@ const Divider = styled.div`
 `;
 
 export function Login() {
-    const { loginWithGoogle } = useAuth();
-    const [isLoading, setIsLoading] = useState(false);
+  const { loginWithGoogle } = useAuth();
+  const [isLoading, setIsLoading] = useState(false);
 
-    async function handleLogin() {
-        try {
-            setIsLoading(true);
-            await loginWithGoogle();
-        } finally {
-            setIsLoading(false);
-        }
+  async function handleLogin() {
+    try {
+      setIsLoading(true);
+      await loginWithGoogle();
+    } finally {
+      setIsLoading(false);
     }
+  }
 
-    return (
-        <PageWrapper>
-            <ShowcaseSide>
-                <BrandHeader>
-                    <IconBadge>
-                        <Activity size={20} />
-                    </IconBadge>
-                    <span>Ponto de Falha</span>
-                </BrandHeader>
+  return (
+    <PageWrapper>
+      <ShowcaseSide>
+        <BrandHeader>
+          <IconBadge>
+            <Activity size={20} />
+          </IconBadge>
+          <span>Ponto de Falha</span>
+        </BrandHeader>
 
-                <HeroContent>
-                    <HeroTitle>
-                        Do incidente à causa raiz, sem perder o contexto.
-                    </HeroTitle>
-                    <HeroDescription>
-                        Plataforma de suporte técnico N2 que conecta triagem em Kanban,
-                        documentação viva e automações em tempo real.
-                    </HeroDescription>
+        <HeroContent>
+          <HeroTitle>
+            Do incidente à causa raiz, sem perder o contexto.
+          </HeroTitle>
+          <HeroDescription>
+            Plataforma de suporte técnico N2 que une triagem em Kanban e documentação de soluções em tempo real.
+          </HeroDescription>
 
-                    <FeatureList>
-                        <FeatureItem>
-                            <GitBranch size={20} />
-                            <div>
-                                <strong>Fluxo Kanban N2</strong>
-                                <span>
-                                    Aberto &rarr; Em Análise &rarr; Causa Raiz &rarr; Resolvido
-                                </span>
-                            </div>
-                        </FeatureItem>
+          <FeatureList>
+            <FeatureItem>
+              <GitBranch size={20} />
+              <div>
+                <strong>Fluxo Kanban N2</strong>
+                <span>
+                  Aberto &rarr; Em Análise &rarr; Causa Raiz &rarr; Resolvido
+                </span>
+              </div>
+            </FeatureItem>
 
-                        <FeatureItem>
-                            <BookOpen size={20} />
-                            <div>
-                                <strong>Base de Conhecimento Integrada</strong>
-                                <span>
-                                    Vincule soluções documentadas diretamente aos chamados.
-                                </span>
-                            </div>
-                        </FeatureItem>
+            <FeatureItem>
+              <BookOpen size={20} />
+              <div>
+                <strong>Base de Conhecimento</strong>
+                <span>
+                  Registre sintoma, causa raiz e solução em artigos por categoria.
+                </span>
+              </div>
+            </FeatureItem>
 
-                        <FeatureItem>
-                            <Webhook size={20} />
-                            <div>
-                                <strong>Automação via Webhooks + n8n</strong>
-                                <span>
-                                    Disparo automático de alertas a cada mudança de status.
-                                </span>
-                            </div>
-                        </FeatureItem>
-                    </FeatureList>
-                </HeroContent>
+            <FeatureItem>
+              <Webhook size={20} />
+              <div>
+                <strong>Atualização em tempo real</strong>
+                <span>
+                  Mudanças nos chamados aparecem sem recarregar a página.
+                </span>
+              </div>
+            </FeatureItem>
+          </FeatureList>
+        </HeroContent>
 
-                <ShowcaseFooter>
-                    Projeto de Portfólio &bull; Isabella Carvalho
-                </ShowcaseFooter>
-            </ShowcaseSide>
+        <ShowcaseFooter>
+          Projeto de Portfólio &bull; Isabella Carvalho
+        </ShowcaseFooter>
+      </ShowcaseSide>
 
-            <LoginSide>
-                <MobileOnlyHeader>
-                    <IconBadge>
-                        <Activity size={20} />
-                    </IconBadge>
-                    <span>Ponto de Falha</span>
-                </MobileOnlyHeader>
+      <LoginSide>
+        <MobileOnlyHeader>
+          <IconBadge>
+            <Activity size={20} />
+          </IconBadge>
+          <span>Ponto de Falha</span>
+        </MobileOnlyHeader>
 
-                <LoginBox>
-                    <div>
-                        <LoginTitle>Acessar painel</LoginTitle>
-                        <LoginSubtitle>
-                            Entre com sua conta Google para gerenciar chamados e consultar a
-                            base técnica.
-                        </LoginSubtitle>
-                    </div>
+        <LoginBox>
+          <div>
+            <LoginTitle>Acessar painel</LoginTitle>
+            <LoginSubtitle>
+              Entre com sua conta Google para gerenciar chamados e consultar a
+              base técnica.
+            </LoginSubtitle>
+          </div>
 
-                    <LoginButton onClick={handleLogin} disabled={isLoading}>
-                        {isLoading ? (
-                            <>
-                                <Loader2 size={20} /> Conectando...
-                            </>
-                        ) : (
-                            <>
-                                Entrar com o Google <LogIn size={20} />
-                            </>
-                        )}
-                    </LoginButton>
+          <LoginButton onClick={handleLogin} disabled={isLoading}>
+            {isLoading ? (
+              <>
+                <Loader2 size={20} /> Conectando...
+              </>
+            ) : (
+              <>
+                Entrar com o Google <LogIn size={20} />
+              </>
+            )}
+          </LoginButton>
 
-                    <Divider>Autenticação segura via Google</Divider>
-                </LoginBox>
+          <Divider>Autenticação segura via Google</Divider>
+        </LoginBox>
 
-                <MobileOnlyFooter>
-                    Projeto de Portfólio &bull; Isabella Carvalho
-                </MobileOnlyFooter>
-            </LoginSide>
-        </PageWrapper>
-    );
+        <MobileOnlyFooter>
+          Projeto de Portfólio &bull; Isabella Carvalho
+        </MobileOnlyFooter>
+      </LoginSide>
+    </PageWrapper>
+  );
 }

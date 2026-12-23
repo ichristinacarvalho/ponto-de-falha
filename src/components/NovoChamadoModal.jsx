@@ -193,26 +193,26 @@ export function NovoChamadoModal({ onClose }) {
     const [problema, setProblema] = useState("");
     const [descricao, setDescricao] = useState("");
     const [prioridade, setPrioridade] = useState("media");
-    const {user} = useAuth();
+    const { user } = useAuth();
 
-async function handleSubmit(e){
-    e.preventDefault();
+    async function handleSubmit(e) {
+        e.preventDefault();
 
-    try{
-await addDoc(collection(db, "chamados"), {
-    problema,
-    descricao,
-    prioridade,
-    status: "aberto",
-    autor: user.displayName,
-    autorId: user.uid,
-    criadoEm: serverTimestamp()
-});
-onClose();
-    }catch(erro){
-        console.erro("Erro ao criar chamado:", error);
+        try {
+            await addDoc(collection(db, "chamados"), {
+                problema,
+                descricao,
+                prioridade,
+                status: "aberto",
+                autor: user.displayName,
+                autorId: user.uid,
+                criadoEm: serverTimestamp()
+            });
+            onClose();
+        } catch (erro) {
+            console.error("Erro ao criar chamado.", erro);
+        }
     }
-}
 
     return (
         <Overlay>
@@ -225,21 +225,21 @@ onClose();
 
                     <Field>
                         <label htmlFor="problema">Problema</label>
-                        <Input id="problema" 
-                        name="problema" 
-                        placeholder="Ex: Lentidão na consulta ao banco de produção" 
-                        required 
-                        type="text" 
-                        value={problema} onChange={(e) => setProblema(e.target.value)} />
+                        <Input id="problema"
+                            name="problema"
+                            placeholder="Ex: Lentidão na consulta ao banco de produção"
+                            required
+                            type="text"
+                            value={problema} onChange={(e) => setProblema(e.target.value)} />
                     </Field>
 
                     <Field>
                         <label htmlFor="descricao">Descrição</label>
-                        <Textarea id="descricao" 
-                        name="descricao" 
-                        placeholder="Informe o ambiente afetado, horário de início e evidências..." 
-                        required
-                        value={descricao} onChange={(e) => setDescricao(e.target.value)} />
+                        <Textarea id="descricao"
+                            name="descricao"
+                            placeholder="Informe o ambiente afetado, horário de início e evidências..."
+                            required
+                            value={descricao} onChange={(e) => setDescricao(e.target.value)} />
                     </Field>
 
                     <Field>
